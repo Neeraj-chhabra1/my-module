@@ -4,6 +4,18 @@ locals {
     email = "neerajchhabra92@gmail.com"
   }
 }
+
+provider "aws" {
+    region = "us-east-2"
+}
+
+provider "aws" {
+    alias = "east1"
+    region = "us-east-1"
+  
+}
+
+
 resource "aws_instance" "my_instance" {
     instance_type = var.instance
     ami = data.aws_ami.linux_ami.id
